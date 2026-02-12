@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Proposal ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle,#2b0a3d,#000);
+  margin:0;
+  text-align:center;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:.6;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:fall 1.5s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* slides */
+.slide{display:none;opacity:0;transition:.6s;}
+.show{display:block;opacity:1;}
+
+.card{
+  background:black;
+  width:650px;
+  min-height:520px;
+  margin:40px auto;
+  padding:35px;
+  border-radius:20px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+
+  gap:22px;
+
+  box-shadow:
+    0 0 25px rgba(255,0,120,.5),
+    0 0 60px rgba(255,0,120,.2);
+}
+
+.center-slide{
+  justify-content:center;
+  text-align:center;
+}
+
+/* kavithai */
+.kavithai{
+  font-size:15px;
+  line-height:1.8;
+  text-shadow:
+    0 0 6px rgba(255,255,255,.6),
+    0 0 12px rgba(255,0,150,.3);
+}
+
+/* inputs */
+input{
+  padding:12px;
+  font-size:18px;
+  border-radius:12px;
+  border:none;
+  width:220px;
+  text-align:center;
+}
+input:focus{outline:none;box-shadow:0 0 15px #ff2d75;}
+
+.shake{animation:shake .4s;}
+@keyframes shake{
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-6px);}
+}
+
+/* buttons */
+button{
+  padding:12px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#ff2d75;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 0 10px #ff2d75;
+  margin-top:15px;
+}
+
+#error{display:none;font-size:14px;}
+
+.buttons{
+  display:flex;
+  gap:25px;
+}
+
+#no{background:gray;box-shadow:none;}
+
+.gif{
+  width:220px;
+  border-radius:15px;
+}
+
+.round{
+  width:130px;height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid white;
+  margin:8px;
+  cursor:pointer;
+}
+
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+iframe{
+  margin-top:15px;
+  border-radius:12px;
+}
+
+/* 🎥 VIDEO */
+.final-video{
+  width:100%;
+  max-width:500px;
+  height:500px;
+  border-radius:15px;
+  margin-top:10px;
+  box-shadow:0 0 20px rgba(255,0,150,.4);
+  
+}
+
+ul{text-align:left;}
+
+</style>
+</head>
+
+<body>
+
+<audio id="unlockSound" src="unlock.mp3"></audio>
+
+<!-- UNLOCK -->
+<div id="unlock" class="slide show">
+<div class="card center-slide">
+
+<h2>💞 Guess the name I call you</h2>
+
+<input id="nameInput" placeholder="Type your cute name">
+
+<button onclick="checkName()">UNLOCK ❤️</button>
+
+<p id="error">Try again 😜</p>
+
+</div>
+</div>
+
+<!-- SLIDE 1 -->
+<div id="slide1" class="slide">
+<div class="card center-slide">
+
+<h2 class="kavithai">
+നീ എന്നിൽ പതിയുന്നു, ഞാൻ നിന്നിൽ ഒഴുകുന്നു — രണ്ട് ശരീരങ്ങളിൽ ഒരേയൊരു ആത്മാവായി…  
+നമ്മളിൽ ഉള്ള ഈ ബന്ധം ആഴമുള്ള സ്നേഹമാണ്,  
+അതിനെ ആരും തകർക്കാനോ വേർപെടുത്താനോ കഴിയില്ല,  
+എന്റെ പ്രാണസഖാവേ, എന്റെ പ്രിയ കണ്ണ്മണിയേ… 🫂💞  
+എന്നും എപ്പോഴും നിന്റെ ഓർമ്മകളോടെ…
+</h2>
+
+<p>If you want to know what this is… click YES ❤️</p>
+
+<img src="chan.gif" class="gif">
+
+<div class="buttons">
+<button onclick="go2()">YES ❤️</button>
+<button id="no" onclick="moveNo()">NO 😜</button>
+</div>
+
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div id="slide2" class="slide">
+<div class="card center-slide">
+
+<h2 class="kavithai">
+நீ என்னுள் பதியும், நான் உன்னுள் மிதியும் கொண்டுள்ள  
+இரு உடல்கள் கொண்ட ஒரு ஜீவன்கள்...  
+நம்முள் இருக்கும் இந்த பிணைப்பு ஓர் ஆழமான காதல்,  
+அதை யாராலும் உடைக்கவும் பிரிக்கவும் முடியாது,  
+என் ஆருயிர் காதல் கண்மணியே 🫂💞  
+என்றும் எப்போதும் உன் நினைவுடன்...
+</h2>
+
+<button onclick="go3()">NEXT ➜</button>
+
+</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div id="slide3" class="slide">
+<div class="card">
+
+<h2>Forever together 😌💞</h2>
+
+<img src="sure1.jpeg" class="round">
+
+<button onclick="go4()">NEXT ➜</button>
+
+</div>
+</div>
+
+<!-- MUSIC -->
+<div id="slide4" class="slide">
+<div class="card">
+
+<h2>Memory songs 🎵</h2>
+
+<p>Tap photo to play ❤️</p>
+
+<div class="gallery">
+
+<img src="sure1.jpeg" class="round" onclick="playSong(this,'4Dd5XLOdAAmURIZSLThPvH')">
+<img src="sure2.jpeg" class="round" onclick="playSong(this,'79Aa3LFIeZpMWTXs8y3Qgk')">
+<img src="sure3.jpeg" class="round" onclick="playSong(this,'58ys6AEobZzd9e5ctW4Vm2')">
+<img src="sure4.jpeg" class="round" onclick="playSong(this,'0AnI9C9UTR2ujg3FCSrHls')">
+
+</div>
+
+<iframe id="player" width="300" height="80"></iframe>
+
+<button onclick="go5()">NEXT ➜</button>
+
+</div>
+</div>
+
+<!-- SLIDE 5 -->
+<div id="slide5" class="slide">
+<div class="card">
+
+<h2>
+Every memory sings our love 💞  
+pattuuu....enaku ena solurathunu therila da epadii pathiya nalla iruka na panathu
+</h2>
+
+<ul>
+<li>(1/5/26) – Tq ellam vena nan irukathu unakaka mattum than dii ungamma</li>
+<li>(11/18/25) – kojam kuda ena konja mattangara nee</li>
+<li>(28/4/25) – Nee ilama nan iruka matta</li>
+<li>(4/27/25) – Time waste pannitu iruka nee</li>
+<li>(4/27/25) – Self respected oda job poga mudiuma paru</li>
+</ul>
+
+<button onclick="go6()">NEXT ➜</button>
+
+</div>
+</div>
+
+<!-- 🎥 VIDEO SLIDE -->
+<div id="slide6" class="slide">
+<div class="card center-slide">
+
+<h2>Forever & always… 💞✨</h2>
+
+<video class="final-video" controls>
+  <source src="surevideo.mp4" type="video/mp4">
+</video>
+
+<button onclick="go7()">Let’s continue ❤️</button>
+
+</div>
+</div>
+
+<!-- END -->
+<div id="slide7" class="slide">
+<div class="card center-slide">
+<h2>Let's Continue Surendar💖</h2>
+</div>
+</div>
+
+<script>
+
+const secret="kunjimani";
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+
+function confetti(){
+  for(let i=0;i<60;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1500);
+  }
+}
+
+function checkName(){
+  if(nameInput.value.trim().toLowerCase()===secret){
+    unlockSound.play();
+    confetti();
+    unlock.classList.remove("show");
+    slide1.classList.add("show");
+  }else{
+    error.style.display="block";
+    nameInput.classList.add("shake");
+    setTimeout(()=>nameInput.classList.remove("shake"),400);
+  }
+}
+
+function moveNo(){
+  no.style.position="absolute";
+  no.style.left=Math.random()*200+"px";
+  no.style.top=Math.random()*50+"px";
+}
+
+function playSong(img,id){
+  document.querySelectorAll(".round").forEach(el=>el.classList.remove("active"));
+  img.classList.add("active");
+  player.src="https://open.spotify.com/embed/track/"+id;
+}
+
+function go2(){slide1.classList.remove("show");slide2.classList.add("show");}
+function go3(){slide2.classList.remove("show");slide3.classList.add("show");}
+function go4(){slide3.classList.remove("show");slide4.classList.add("show");}
+function go5(){slide4.classList.remove("show");slide5.classList.add("show");}
+function go6(){slide5.classList.remove("show");slide6.classList.add("show");}
+function go7(){slide6.classList.remove("show");slide7.classList.add("show");}
+
+</script>
+
+</body>
+</html>
